@@ -65,3 +65,7 @@ function closeModal() {
 window.onclick = (e) => {
     if (e.target === modal) closeModal();
 };
+
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.slide = slide;

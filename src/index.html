@@ -2,7 +2,6 @@
 <html>
 <head>
     <title>MP1</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -16,7 +15,7 @@
     <section id="home" class="section">
         <h1 class="fade-in">Khalid</h1>
         <p>CS409 Student</p>
-        <button onclick="openModal()">Click Me</button>
+        <button onclick="document.getElementById('modal').style.display='flex'">Click Me</button>
     </section>
 
     <section id="about" class="section">
@@ -53,13 +52,13 @@
             <button class="prev" onclick="slide(-1)">❮</button>
             <div class="slides">
                 <div class="s active">
-                    <img src="src/assets/image.jpg">
+                    <img src="./assets/image.jpg">
                 </div>
                 <div class="s">
-                    <img src="src/assets/image.jpg">
+                    <img src="./assets/image.jpg">
                 </div>
                 <div class="s">
-                    <img src="src/assets/image.jpg">
+                    <img src="./assets/image.jpg">
                 </div>
             </div>
             <button class="next" onclick="slide(1)">❯</button>
@@ -74,14 +73,14 @@
         <p>Email me at khalidaa@illinois.edu</p>
     </section>
 
-    <div id="modal">
+    <div id="modal" style="display: none;">
         <div class="modal-box">
-            <span class="close" onclick="closeModal()">×</span>
+            <span class="close" onclick="document.getElementById('modal').style.display='none'">×</span>
             <h2>Hello</h2>
             <p>This is my website for MP1.</p>
         </div>
     </div>
+    
 
-    <script src="script.js"></script>
 </body>
 </html>
