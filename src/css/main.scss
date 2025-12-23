@@ -1,1 +1,334 @@
 /* Your SCSS here. */
+
+$blue: #3498db;
+$dark: #2c3e50;
+$light: #ecf0f1;
+$nav-big: 70px;
+$nav-small: 50px;
+
+@mixin center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+#nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: $dark;
+    height: $nav-big;
+    @include center;
+    gap: 30px;
+    transition: all 0.3s;
+    z-index: 100;
+
+    &.small {
+        height: $nav-small;
+
+        .nav-link {
+            font-size: 14px;
+        }
+    }
+
+    .nav-link {
+        color: white;
+        text-decoration: none;
+        padding: 5px 10px;
+        transition: all 0.3s;
+        font-size: 16px;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+            color: $blue;
+        }
+
+        &.active {
+            color: $blue;
+            border-bottom: 2px solid $blue;
+        }
+    }
+}
+
+.section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    @include center;
+    flex-direction: column;
+    text-align: center;
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+
+    p {
+        font-size: 1.2rem;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 1rem;
+        background: $blue;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.3s;
+
+        &:hover {
+            background: darken($blue, 10%);
+        }
+    }
+}
+
+#home {
+    background: linear-gradient(135deg, $blue, $dark);
+    color: white;
+    margin-top: $nav-big;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s;
+}
+
+#about {
+    background: $light;
+
+    .columns {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        max-width: 900px;
+
+        .col {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+
+            i {
+                font-size: 3rem;
+                color: $blue;
+                margin-bottom: 15px;
+            }
+
+            h3 {
+                margin-bottom: 10px;
+            }
+        }
+    }
+}
+
+#work {
+    background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920') center/cover;
+    background-attachment: fixed;
+    color: white;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    h2,
+    .center-box,
+    .carousel {
+        position: relative;
+        z-index: 1;
+    }
+
+    .center-box {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 10px;
+        margin-bottom: 40px;
+
+        .social {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center;
+
+            a {
+                color: white;
+                font-size: 2rem;
+                transition: all 0.3s;
+
+                &:hover {
+                    color: $blue;
+                    transform: scale(1.2);
+                }
+            }
+        }
+    }
+}
+
+.carousel {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+
+    .slides {
+        position: relative;
+        height: 300px;
+
+        .s {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.5s;
+
+            &.active {
+                opacity: 1;
+            }
+
+            img {
+                width: 100%;
+                border-radius: 8px;
+            }
+        }
+    }
+
+    button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 2;
+
+        &.prev {
+            left: 10px;
+        }
+
+        &.next {
+            right: 10px;
+        }
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+    }
+}
+
+#contact {
+    background: white;
+
+    video {
+        margin: 20px 0;
+        border-radius: 8px;
+    }
+}
+
+#modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    @include center;
+    z-index: 200;
+
+    &.show {
+        display: flex;
+    }
+
+    .modal-box {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        max-width: 500px;
+        position: relative;
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+
+            &:hover {
+                color: red;
+            }
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .columns {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #nav {
+        gap: 15px;
+
+        .nav-link {
+            font-size: 14px !important;
+        }
+    }
+
+    .columns {
+        grid-template-columns: 1fr !important;
+    }
+
+    .section h1 {
+        font-size: 2rem !important;
+    }
+
+    .section h2 {
+        font-size: 2rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #nav {
+        gap: 10px;
+    }
+
+    .section h1 {
+        font-size: 1.5rem !important;
+    }
+}
